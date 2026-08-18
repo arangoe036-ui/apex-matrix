@@ -125,6 +125,33 @@ from tests import fixtures
 SEED = 7
 
 
+def _hud_font_is_monospace() -> bool:
+    """Whether the OS supplies the font the HUD is laid out in.
+
+    ``_ensure_display`` asks for ``consolas`` by name. Windows ships it; Linux and
+    macOS generally do not, and pygame silently substitutes its own proportional
+    default rather than failing. Layout is unaffected -- every HUD line is measured
+    in whatever font is actually drawn, so the fit assertions hold either way. What
+    cannot run is the one test that exploits a constant advance width to enumerate
+    every reachable state exactly instead of sampling it.
+    """
+    import pygame
+
+    pygame.font.init()
+    return pygame.font.match_font("consolas") is not None
+
+
+HUD_FONT_IS_MONOSPACE = _hud_font_is_monospace()
+MONOSPACE_ONLY = pytest.mark.skipif(
+    not HUD_FONT_IS_MONOSPACE,
+    reason=(
+        "the HUD font 'consolas' is resolved from the operating system and is not "
+        "installed here, so pygame substitutes a proportional default; this test "
+        "enumerates states exactly by exploiting a constant advance width"
+    ),
+)
+
+
 @pytest.fixture(scope="module")
 def trained_trainer(tmp_path_factory: pytest.TempPathFactory) -> MAPPOTrainer:
     """Return the live trainer behind a real one-iteration run, after training.
@@ -2928,6 +2955,7 @@ def _widest_census_line(env: ApexMatrixEnv) -> tuple[int, str]:
     return env._hud_font.size(worst)[0], worst
 
 
+@MONOSPACE_ONLY
 def test_the_census_line_fits_at_every_reachable_state() -> None:
     """The counts line fits HUD_TEXT_PX at its true maximum, not at a chosen state.
 
@@ -2957,9 +2985,20 @@ def test_the_census_line_fits_at_every_reachable_state() -> None:
     env.reset(seed=SEED)
     try:
         env.render()
-        assert len({env._hud_font.size(glyph)[0] for glyph in "0189MiW ()/du"}) == 1
+        advances = {env._hud_font.size(glyph)[0] for glyph in "0189MiW ()/du"}
     finally:
         env.close()
+    # A precondition on the *drawn* font rather than on the system font list: the
+    # two agree on a box that has consolas and on one that does not, but not on a
+    # box where something else has substituted the face. Per-team maximisation is
+    # exact only under a constant advance width; under a proportional face it is a
+    # heuristic, and a heuristic is not what this test claims to be.
+    if len(advances) != 1:
+        pytest.skip(
+            "the HUD font resolved to a proportional face "
+            f"(advance widths {sorted(advances)}), so states cannot be enumerated "
+            "exactly by maximising each team group independently"
+        )
 
     # The shipped arm the viewer points at, and the widest roster the suite builds.
     for predators, prey, extra_p, extra_y in ((4, 8, 4, 8), (48, 96, 48, 96)):

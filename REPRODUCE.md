@@ -60,6 +60,10 @@ Measured, not estimated:
 **The suite does not require a GPU.** A CPU-only clone gives byte-identical pass/skip counts to a CUDA
 one, so you can verify the whole build before deciding whether to spend GPU time on training.
 
+Counts above are from Windows. **On Linux and macOS expect one additional skip** — the HUD font is
+resolved from the operating system and one test needs a monospace face to enumerate states exactly.
+See §5. Run with `-rs` to print the reason for every skip.
+
 The 8 skips are tests that assert across a whole arm × seed grid — three seeds of both reproduction
 arms, or all three seeds of one strike-price level — which no single committed fixture can satisfy.
 Those seven run directories total 12.4 MB and are deliberately not committed. Each skip names the
@@ -176,12 +180,28 @@ command that made it.
 
 ## 5. What will and will not reproduce exactly
 
-**Will reproduce bit-for-bit:**
-- Frame renders from `scripts/viewer_frames` at a given seed.
-- Every test in the suite.
+**Will reproduce bit-for-bit, on every platform:**
 - The committed fixture checkpoints — `tests/test_fixtures.py` asserts each against its recorded md5,
   and `.gitattributes` disables line-ending conversion on those paths specifically so the hashes hold
   on Linux and macOS as well as Windows.
+- Every environment, physics, observation, reward and training test.
+
+**Reproduces bit-for-bit on the same machine, but is platform-dependent:**
+- **Frame renders from `scripts/viewer_frames` at a given seed.** Two runs of the same command on one
+  machine produce byte-identical PNGs — that property is asserted by
+  `test_two_demo_runs_at_the_same_seed_produce_identical_frames`. Across platforms they will differ,
+  because the HUD font is resolved from the operating system (`SysFont("consolas")`). Windows ships
+  Consolas; Linux and macOS generally do not, and pygame silently substitutes its own proportional
+  default. Every glyph then lands on a different pixel.
+- **One test, `test_the_census_line_fits_at_every_reachable_state`.** It enumerates every reachable
+  population state exactly by maximising each team's field group independently, which is exact only
+  under a constant advance width. Off Windows it **skips**, with the resolved advance widths printed in
+  the skip reason. It does not fail, and nothing it guards is left unguarded — the HUD width assertions
+  it sits beside measure whatever font is actually drawn, so they hold on every platform.
+
+**Layout itself is not Windows-only.** Every HUD line is measured in the font it is really rendered
+with, so the fit guarantees hold under the substituted face too. What is Windows-only is the *exhaustive*
+form of one test and the exact pixels of a saved frame.
 
 **Will not reproduce exactly:**
 - **Training runs.** CUDA kernel nondeterminism, thread scheduling and driver version all move the

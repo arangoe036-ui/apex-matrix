@@ -62,7 +62,10 @@ slow. For the GPU environment the published figures were measured in, use `requi
 instead and read the comment at the top of it first: a bare `torch` pin silently installs a CPU wheel
 and leaves a modern card completely idle.
 
-Requires Python 3.10+.
+Requires Python 3.10+. Runs on Windows, Linux and macOS; **Windows additionally runs one HUD-layout
+test that needs the Consolas font**, which elsewhere skips with a stated reason. Saved frame renders
+are byte-reproducible on a given machine but differ across platforms, because the HUD font comes from
+the operating system — see [REPRODUCE.md](REPRODUCE.md) §5.
 
 ## Quickstart
 
