@@ -20,6 +20,9 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0.0", "ruff>=0.2.0", "black>=24.1.0"]
+# Figure generation only. Nothing in src/ or tests/ imports matplotlib, so the
+# suite and the trainer do not need it; scripts/plot_coordination_arms.py does.
+viz = ["matplotlib>=3.8.0"]
 
 [tool.black]
 line-length = 88

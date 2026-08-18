@@ -62,6 +62,13 @@ prey inside 25 m — is the second clause, and it fires even when nobody lands a
 | 9 | **Undivided carcass credit** | every contributor paid a whole kill, not a share | The only mechanism whose premise was verified true in advance: 2.00× at the margin, realised as 1.104× and 1.194× actual income on the same kills. Joint share **fell**. Predators took the money by killing more, alone — 2.140 → 2.583 kills per 200 steps |
 | 10 | **Individual identity** | an 8-wide "which of the four am I" tag | Fired harder than any channel measured except health. **Differentiation appeared; coordination did not** — see §3 |
 
+![Ten coordination mechanisms against their own chance floors](assets/coordination-arms.png)
+
+*Rendered from `results/coordination_arms.json` by `python -m scripts.plot_coordination_arms`
+(`pip install -e ".[viz]"`). Four mechanisms appear without markers because they were measured on a
+different discriminator, or — in mechanism 2's case — because the conclusion is withdrawn. Leaving
+them out would make the figure tidier and misrepresent the work.*
+
 **No arm clears its own chance floor by a margin any seed agrees on.** Every arm cleared a 20-victim
 gate, so none of this is a ratio with an empty denominator. Across the speed and hiding arms the kill
 *rate* fell as intended while the joint share did not move — which is the discriminator's own

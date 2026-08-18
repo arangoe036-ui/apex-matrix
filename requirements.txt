@@ -17,3 +17,7 @@ pyyaml>=6.0.1
 pytest>=8.0.0
 ruff>=0.2.0
 black>=24.1.0
+
+# Figure generation only -- `pip install -e ".[viz]"`, or uncomment.
+# Nothing in src/ or tests/ imports it.
+# matplotlib>=3.8.0

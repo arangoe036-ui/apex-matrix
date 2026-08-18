@@ -1,0 +1,111 @@
+{
+  "_about": "The ten mechanisms built to produce cooperative hunting, and the discriminator each was measured on. Transcribed from the measurement runs; regenerate the underlying figures with the drivers listed in REPRODUCE.md section 3. scripts/plot_coordination_arms.py renders assets/coordination-arms.png from this file.",
+  "_discriminator": "killers/kill (cyc): the mean number of Predators that damaged a victim within one strike cycle of its death. Each arm carries its own chance floor -- the value a uniform-random policy produces on the same held-out layouts -- so the test is 'above its own floor by a margin the seeds agree on', never 'above 1.0'.",
+  "_gate": "Every arm cleared a 20-victim minimum, so no ratio here has an empty denominator.",
+  "arms": [
+    {
+      "mechanism": 1,
+      "name": "Proximity reward",
+      "measured_on": "reward decomposition",
+      "reached_the_learner": true,
+      "note": "Fired on 23.6% of steps and paid 13.3% of a trained Predator's return. Paid a trained policy and uniform noise alike, at every price. Coefficient now 0.0, kept as a control.",
+      "verdict": "no effect at any price"
+    },
+    {
+      "mechanism": 2,
+      "name": "Damage sharing",
+      "measured_on": "perception check",
+      "reached_the_learner": false,
+      "note": "A Prey at 1 health three metres ahead changed zero bits of every Predator's observation and zero bits of the critic state. The coordination conclusion is withdrawn in full: it was a statement about unobservable information. The incentive was also empty -- a pair earns 1.00x per predator per unit time, exactly neutral.",
+      "verdict": "withdrawn -- never reached the learner"
+    },
+    {
+      "mechanism": 3,
+      "name": "Visible wounds",
+      "measured_on": "killers/kill (cyc)",
+      "reached_the_learner": true,
+      "treated": 1.067,
+      "floor": 1.0,
+      "victims": 73,
+      "note": "93% of kills are one Predator working alone.",
+      "verdict": "not supported"
+    },
+    {
+      "mechanism": 4,
+      "name": "Priced swing",
+      "measured_on": "wasted-strike rate",
+      "reached_the_learner": true,
+      "note": "Firing with nothing to hit fell 0.3474 -> 0.2357 at price 0.9, on 3 of 3 seeds, at 5.3 episode-clustered standard errors. Predators stopped wasting strikes and did not start packing.",
+      "verdict": "worked, but not on coordination"
+    },
+    {
+      "mechanism": 5,
+      "name": "More time",
+      "measured_on": "killers/kill (cyc)",
+      "reached_the_learner": true,
+      "series": [
+        {"label": "200 steps", "value": 1.0685},
+        {"label": "300 steps", "value": 1.0299},
+        {"label": "400 steps", "value": 1.0196},
+        {"label": "600 steps", "value": 1.0155}
+      ],
+      "note": "Energy task held constant at 90 energy per episode. Unanimously down, clearing the spread test in two comparisons. The only unanimous, spread-clearing movement on this column anywhere in the project, and it points the wrong way.",
+      "verdict": "coordination got worse"
+    },
+    {
+      "mechanism": 6,
+      "name": "Chase asymmetry",
+      "measured_on": "killers/kill (cyc)",
+      "reached_the_learner": true,
+      "treated": 1.056,
+      "floor": 1.033,
+      "victims": 71,
+      "note": "Seeds disagree. Kill rate barely moved, so solo hunting never stopped working.",
+      "verdict": "not supported"
+    },
+    {
+      "mechanism": 7,
+      "name": "Hiding",
+      "measured_on": "killers/kill (cyc)",
+      "reached_the_learner": true,
+      "treated": 1.034,
+      "floor": 1.033,
+      "victims": 59,
+      "note": "A margin of one part in a thousand. Predators spread out, 34.3 -> 37.5 m against a 34.5 m control -- the opposite of converging.",
+      "verdict": "not supported"
+    },
+    {
+      "mechanism": 8,
+      "name": "Readable teammate motion",
+      "measured_on": "killers/kill (cyc)",
+      "reached_the_learner": true,
+      "treated": 1.027,
+      "floor": 1.033,
+      "victims": 73,
+      "note": "The harder arena. The default arena read 1.065 on 77 victims. Both treated arms land below their own control on encirclement as well.",
+      "verdict": "below its own floor"
+    },
+    {
+      "mechanism": 9,
+      "name": "Undivided carcass credit",
+      "measured_on": "killers/kill (cyc)",
+      "reached_the_learner": true,
+      "treated": 1.0417,
+      "floor": 1.033,
+      "victims": 48,
+      "note": "The only mechanism whose premise was verified true in advance: 2.00x at the margin, realised as 1.104x and 1.194x actual income on the same kills. The lean arm read 1.0430 on 93 victims. Predators took the extra money by killing more, alone -- 2.140 -> 2.583 kills per 200 steps.",
+      "verdict": "joint share fell"
+    },
+    {
+      "mechanism": 10,
+      "name": "Individual identity",
+      "measured_on": "killers/kill (cyc)",
+      "reached_the_learner": true,
+      "treated": 1.025,
+      "floor": 1.033,
+      "victims": 40,
+      "note": "Fired harder than any channel measured except health. The carcass arm read 1.0638 on 47 victims. Slots differentiated in who pulls the trigger; no pack emerged.",
+      "verdict": "differentiation without cooperation"
+    }
+  ]
+}

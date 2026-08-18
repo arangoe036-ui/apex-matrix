@@ -55,6 +55,14 @@ than a fixed roster.
 - **`1 SIMULATED YEAR: NO`** — 0 of 360 trained episodes reached the 4,884 decision steps a wolf-year
   needs. Predators go extinct before Prey in 338 of 360.
 
+![Ten coordination mechanisms plotted against their own chance floors](assets/coordination-arms.png)
+
+*Every arm against **its own** chance floor — what a uniform-random policy scores on the same held-out
+layouts. This is why the negative result is trustworthy: an arm reading 1.067 looks like coordination
+until the floor beside it reads 1.000, and one reading 1.027 looks like nothing until the floor beside
+it reads 1.033 and the arm turns out to be* below *chance. Regenerate with
+`python -m scripts.plot_coordination_arms`.*
+
 Full evidence, controls, sample sizes and caveats in **[RESULTS.md](RESULTS.md)**.
 
 ## Install
@@ -115,9 +123,10 @@ src/algorithms/    MAPPO trainer, rollout buffer, reporting
 src/visualization/ run loading, viewer state, trail buffers
 scripts/           experiment drivers, diagnostics, viewers
 configs/           training configs; default.yaml is the shipped arena
-tests/             467 tests, 2248 assertions
+tests/             467 tests, 2247 assertions
 tests/fixtures/    committed checkpoints so the suite is self-sufficient
-results/           measurement artifacts (JSON tallies)
+results/           measurement artifacts (JSON tallies, coordination ledger)
+assets/            figures and the demo render
 ```
 
 ## Reproducing the results
