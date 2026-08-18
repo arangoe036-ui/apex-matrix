@@ -1,0 +1,22 @@
+# Committed test fixtures are stored VERBATIM, byte for byte.
+#
+# This repository is developed on Windows with `core.autocrlf=true`. Without a rule
+# here, git normalises every text-looking file to LF on the way into the index and back
+# to CRLF on checkout. That is the right behaviour for source. It is the wrong behaviour
+# for `tests/fixtures/arms/`, whose whole claim is that each file is a byte-identical
+# copy of a real trained artifact: the eleven `summary.json` files went in as LF while
+# the artifacts on disk are CRLF, so **every one of their blob md5s differed from the
+# md5 recorded for the artifact it was copied from**. The `checkpoint.pt` blobs were
+# unaffected, being binary.
+#
+# The consequence was not a broken test -- JSON semantics and the suite are indifferent
+# to the line ending -- but a reproducibility claim that fails for anyone else: cloning
+# on Linux or macOS yields LF files whose hashes do not match the recorded ones.
+#
+# `-text` disables all end-of-line conversion for these paths in both directions, so the
+# blob, the working copy and the source artifact are one sequence of bytes on every
+# platform. `tests/test_fixtures.py::test_every_fixture_hashes_to_its_recorded_md5`
+# asserts it rather than trusting it: it checks each working copy against the md5 literal
+# in `tests/fixtures/__init__.py`, so it fails here if a fixture's bytes change and fails
+# on a clone if this attribute is ever removed, because the checkout would then be LF.
+tests/fixtures/arms/** -text

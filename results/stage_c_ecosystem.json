@@ -1,0 +1,710 @@
+{
+  "c1a_unpaid/seed0/train": {
+    "episodes": 30,
+    "episode_length_mean": 400.0,
+    "live_agent_steps": {
+      "predator": 39641,
+      "prey": 69698
+    },
+    "population": {
+      "predator": {
+        "start": 4.0,
+        "q1": 2.0,
+        "median": 4.0,
+        "q3": 4.0,
+        "end": 1.0
+      },
+      "prey": {
+        "start": 8.0,
+        "q1": 4.0,
+        "median": 6.0,
+        "q3": 7.0,
+        "end": 3.566666666666667
+      }
+    },
+    "deaths": {
+      "predator": {
+        "starved": 101,
+        "predated": 0
+      },
+      "prey": {
+        "starved": 56,
+        "predated": 97
+      }
+    },
+    "newborn_deaths": {
+      "predator": 8,
+      "prey": 13
+    },
+    "newborn_never_fed": {
+      "predator": 8,
+      "prey": 9
+    },
+    "female_live_steps": 54845,
+    "pregnant_steps": 1306,
+    "pregnancies": 34,
+    "gestation_completed_mean": 0.9352941176470589,
+    "counters": {
+      "births": 31,
+      "failed_births": 0,
+      "matings": 34,
+      "attempts": 2448,
+      "refused_pregnant": 527,
+      "refused_energy": 1879,
+      "refused_cooldown": 7,
+      "refused_taken": 1,
+      "ready_without_partner": 24961
+    },
+    "sprint_speed_ms": 15.999999999999984,
+    "pregnant_sprint_speed_ms": 11.199999999999989
+  },
+  "c1a_unpaid/seed0/rand": {
+    "episodes": 30,
+    "episode_length_mean": 370.1,
+    "live_agent_steps": {
+      "predator": 34110,
+      "prey": 64148
+    },
+    "population": {
+      "predator": {
+        "start": 4.0,
+        "q1": 2.0,
+        "median": 4.0,
+        "q3": 4.0,
+        "end": 0.3333333333333333
+      },
+      "prey": {
+        "start": 8.0,
+        "q1": 3.0,
+        "median": 7.0,
+        "q3": 8.0,
+        "end": 0.13333333333333333
+      }
+    },
+    "deaths": {
+      "predator": {
+        "starved": 111,
+        "predated": 0
+      },
+      "prey": {
+        "starved": 222,
+        "predated": 27
+      }
+    },
+    "newborn_deaths": {
+      "predator": 1,
+      "prey": 13
+    },
+    "newborn_never_fed": {
+      "predator": 1,
+      "prey": 12
+    },
+    "female_live_steps": 50838,
+    "pregnant_steps": 560,
+    "pregnancies": 14,
+    "gestation_completed_mean": 0.9749999999999999,
+    "counters": {
+      "births": 14,
+      "failed_births": 0,
+      "matings": 14,
+      "attempts": 1792,
+      "refused_pregnant": 283,
+      "refused_energy": 1462,
+      "refused_cooldown": 32,
+      "refused_taken": 1,
+      "ready_without_partner": 14986
+    },
+    "sprint_speed_ms": 15.999999999999984,
+    "pregnant_sprint_speed_ms": 11.199999999999989
+  },
+  "c1a_unpaid/seed1/train": {
+    "episodes": 30,
+    "episode_length_mean": 400.0,
+    "live_agent_steps": {
+      "predator": 38794,
+      "prey": 75945
+    },
+    "population": {
+      "predator": {
+        "start": 4.0,
+        "q1": 2.0,
+        "median": 4.0,
+        "q3": 4.0,
+        "end": 0.7666666666666667
+      },
+      "prey": {
+        "start": 8.0,
+        "q1": 5.0,
+        "median": 7.0,
+        "q3": 8.0,
+        "end": 4.133333333333334
+      }
+    },
+    "deaths": {
+      "predator": {
+        "starved": 104,
+        "predated": 0
+      },
+      "prey": {
+        "starved": 63,
+        "predated": 83
+      }
+    },
+    "newborn_deaths": {
+      "predator": 6,
+      "prey": 18
+    },
+    "newborn_never_fed": {
+      "predator": 5,
+      "prey": 13
+    },
+    "female_live_steps": 56876,
+    "pregnant_steps": 1610,
+    "pregnancies": 43,
+    "gestation_completed_mean": 0.9110465116279071,
+    "counters": {
+      "births": 37,
+      "failed_births": 0,
+      "matings": 43,
+      "attempts": 3010,
+      "refused_pregnant": 599,
+      "refused_energy": 2262,
+      "refused_cooldown": 105,
+      "refused_taken": 1,
+      "ready_without_partner": 26485
+    },
+    "sprint_speed_ms": 15.999999999999984,
+    "pregnant_sprint_speed_ms": 11.199999999999989
+  },
+  "c1a_unpaid/seed1/rand": {
+    "episodes": 30,
+    "episode_length_mean": 370.1,
+    "live_agent_steps": {
+      "predator": 34110,
+      "prey": 64148
+    },
+    "population": {
+      "predator": {
+        "start": 4.0,
+        "q1": 2.0,
+        "median": 4.0,
+        "q3": 4.0,
+        "end": 0.3333333333333333
+      },
+      "prey": {
+        "start": 8.0,
+        "q1": 3.0,
+        "median": 7.0,
+        "q3": 8.0,
+        "end": 0.13333333333333333
+      }
+    },
+    "deaths": {
+      "predator": {
+        "starved": 111,
+        "predated": 0
+      },
+      "prey": {
+        "starved": 222,
+        "predated": 27
+      }
+    },
+    "newborn_deaths": {
+      "predator": 1,
+      "prey": 13
+    },
+    "newborn_never_fed": {
+      "predator": 1,
+      "prey": 12
+    },
+    "female_live_steps": 50838,
+    "pregnant_steps": 560,
+    "pregnancies": 14,
+    "gestation_completed_mean": 0.9749999999999999,
+    "counters": {
+      "births": 14,
+      "failed_births": 0,
+      "matings": 14,
+      "attempts": 1792,
+      "refused_pregnant": 283,
+      "refused_energy": 1462,
+      "refused_cooldown": 32,
+      "refused_taken": 1,
+      "ready_without_partner": 14986
+    },
+    "sprint_speed_ms": 15.999999999999984,
+    "pregnant_sprint_speed_ms": 11.199999999999989
+  },
+  "c1a_unpaid/seed2/train": {
+    "episodes": 30,
+    "episode_length_mean": 400.0,
+    "live_agent_steps": {
+      "predator": 36061,
+      "prey": 81762
+    },
+    "population": {
+      "predator": {
+        "start": 4.0,
+        "q1": 1.0,
+        "median": 4.0,
+        "q3": 4.0,
+        "end": 0.4666666666666667
+      },
+      "prey": {
+        "start": 8.0,
+        "q1": 6.0,
+        "median": 7.0,
+        "q3": 8.0,
+        "end": 5.033333333333333
+      }
+    },
+    "deaths": {
+      "predator": {
+        "starved": 115,
+        "predated": 0
+      },
+      "prey": {
+        "starved": 66,
+        "predated": 56
+      }
+    },
+    "newborn_deaths": {
+      "predator": 9,
+      "prey": 13
+    },
+    "newborn_never_fed": {
+      "predator": 9,
+      "prey": 11
+    },
+    "female_live_steps": 58473,
+    "pregnant_steps": 1717,
+    "pregnancies": 43,
+    "gestation_completed_mean": 0.9732558139534884,
+    "counters": {
+      "births": 42,
+      "failed_births": 0,
+      "matings": 43,
+      "attempts": 1662,
+      "refused_pregnant": 525,
+      "refused_energy": 1082,
+      "refused_cooldown": 11,
+      "refused_taken": 1,
+      "ready_without_partner": 25303
+    },
+    "sprint_speed_ms": 15.999999999999984,
+    "pregnant_sprint_speed_ms": 11.199999999999989
+  },
+  "c1a_unpaid/seed2/rand": {
+    "episodes": 30,
+    "episode_length_mean": 370.1,
+    "live_agent_steps": {
+      "predator": 34110,
+      "prey": 64148
+    },
+    "population": {
+      "predator": {
+        "start": 4.0,
+        "q1": 2.0,
+        "median": 4.0,
+        "q3": 4.0,
+        "end": 0.3333333333333333
+      },
+      "prey": {
+        "start": 8.0,
+        "q1": 3.0,
+        "median": 7.0,
+        "q3": 8.0,
+        "end": 0.13333333333333333
+      }
+    },
+    "deaths": {
+      "predator": {
+        "starved": 111,
+        "predated": 0
+      },
+      "prey": {
+        "starved": 222,
+        "predated": 27
+      }
+    },
+    "newborn_deaths": {
+      "predator": 1,
+      "prey": 13
+    },
+    "newborn_never_fed": {
+      "predator": 1,
+      "prey": 12
+    },
+    "female_live_steps": 50838,
+    "pregnant_steps": 560,
+    "pregnancies": 14,
+    "gestation_completed_mean": 0.9749999999999999,
+    "counters": {
+      "births": 14,
+      "failed_births": 0,
+      "matings": 14,
+      "attempts": 1792,
+      "refused_pregnant": 283,
+      "refused_energy": 1462,
+      "refused_cooldown": 32,
+      "refused_taken": 1,
+      "ready_without_partner": 14986
+    },
+    "sprint_speed_ms": 15.999999999999984,
+    "pregnant_sprint_speed_ms": 11.199999999999989
+  },
+  "c1b_paid/seed0/train": {
+    "episodes": 30,
+    "episode_length_mean": 400.0,
+    "live_agent_steps": {
+      "predator": 42555,
+      "prey": 60800
+    },
+    "population": {
+      "predator": {
+        "start": 4.0,
+        "q1": 3.0,
+        "median": 4.0,
+        "q3": 4.0,
+        "end": 1.2666666666666666
+      },
+      "prey": {
+        "start": 8.0,
+        "q1": 4.0,
+        "median": 5.0,
+        "q3": 7.0,
+        "end": 2.8666666666666667
+      }
+    },
+    "deaths": {
+      "predator": {
+        "starved": 95,
+        "predated": 0
+      },
+      "prey": {
+        "starved": 43,
+        "predated": 137
+      }
+    },
+    "newborn_deaths": {
+      "predator": 11,
+      "prey": 16
+    },
+    "newborn_never_fed": {
+      "predator": 8,
+      "prey": 7
+    },
+    "female_live_steps": 50406,
+    "pregnant_steps": 1734,
+    "pregnancies": 47,
+    "gestation_completed_mean": 0.8973404255319152,
+    "counters": {
+      "births": 39,
+      "failed_births": 0,
+      "matings": 47,
+      "attempts": 3613,
+      "refused_pregnant": 763,
+      "refused_energy": 2773,
+      "refused_cooldown": 29,
+      "refused_taken": 1,
+      "ready_without_partner": 21667
+    },
+    "sprint_speed_ms": 15.999999999999984,
+    "pregnant_sprint_speed_ms": 11.199999999999989
+  },
+  "c1b_paid/seed0/rand": {
+    "episodes": 30,
+    "episode_length_mean": 370.1,
+    "live_agent_steps": {
+      "predator": 34110,
+      "prey": 64148
+    },
+    "population": {
+      "predator": {
+        "start": 4.0,
+        "q1": 2.0,
+        "median": 4.0,
+        "q3": 4.0,
+        "end": 0.3333333333333333
+      },
+      "prey": {
+        "start": 8.0,
+        "q1": 3.0,
+        "median": 7.0,
+        "q3": 8.0,
+        "end": 0.13333333333333333
+      }
+    },
+    "deaths": {
+      "predator": {
+        "starved": 111,
+        "predated": 0
+      },
+      "prey": {
+        "starved": 222,
+        "predated": 27
+      }
+    },
+    "newborn_deaths": {
+      "predator": 1,
+      "prey": 13
+    },
+    "newborn_never_fed": {
+      "predator": 1,
+      "prey": 12
+    },
+    "female_live_steps": 50838,
+    "pregnant_steps": 560,
+    "pregnancies": 14,
+    "gestation_completed_mean": 0.9749999999999999,
+    "counters": {
+      "births": 14,
+      "failed_births": 0,
+      "matings": 14,
+      "attempts": 1792,
+      "refused_pregnant": 283,
+      "refused_energy": 1462,
+      "refused_cooldown": 32,
+      "refused_taken": 1,
+      "ready_without_partner": 14986
+    },
+    "sprint_speed_ms": 15.999999999999984,
+    "pregnant_sprint_speed_ms": 11.199999999999989
+  },
+  "c1b_paid/seed1/train": {
+    "episodes": 30,
+    "episode_length_mean": 399.4,
+    "live_agent_steps": {
+      "predator": 39923,
+      "prey": 67265
+    },
+    "population": {
+      "predator": {
+        "start": 4.0,
+        "q1": 2.0,
+        "median": 4.0,
+        "q3": 4.0,
+        "end": 1.1666666666666667
+      },
+      "prey": {
+        "start": 8.0,
+        "q1": 4.0,
+        "median": 6.0,
+        "q3": 8.0,
+        "end": 2.533333333333333
+      }
+    },
+    "deaths": {
+      "predator": {
+        "starved": 96,
+        "predated": 0
+      },
+      "prey": {
+        "starved": 77,
+        "predated": 126
+      }
+    },
+    "newborn_deaths": {
+      "predator": 10,
+      "prey": 30
+    },
+    "newborn_never_fed": {
+      "predator": 6,
+      "prey": 20
+    },
+    "female_live_steps": 55203,
+    "pregnant_steps": 2131,
+    "pregnancies": 55,
+    "gestation_completed_mean": 0.9436363636363638,
+    "counters": {
+      "births": 50,
+      "failed_births": 0,
+      "matings": 55,
+      "attempts": 4537,
+      "refused_pregnant": 916,
+      "refused_energy": 3532,
+      "refused_cooldown": 33,
+      "refused_taken": 1,
+      "ready_without_partner": 22264
+    },
+    "sprint_speed_ms": 15.999999999999984,
+    "pregnant_sprint_speed_ms": 11.199999999999989
+  },
+  "c1b_paid/seed1/rand": {
+    "episodes": 30,
+    "episode_length_mean": 370.1,
+    "live_agent_steps": {
+      "predator": 34110,
+      "prey": 64148
+    },
+    "population": {
+      "predator": {
+        "start": 4.0,
+        "q1": 2.0,
+        "median": 4.0,
+        "q3": 4.0,
+        "end": 0.3333333333333333
+      },
+      "prey": {
+        "start": 8.0,
+        "q1": 3.0,
+        "median": 7.0,
+        "q3": 8.0,
+        "end": 0.13333333333333333
+      }
+    },
+    "deaths": {
+      "predator": {
+        "starved": 111,
+        "predated": 0
+      },
+      "prey": {
+        "starved": 222,
+        "predated": 27
+      }
+    },
+    "newborn_deaths": {
+      "predator": 1,
+      "prey": 13
+    },
+    "newborn_never_fed": {
+      "predator": 1,
+      "prey": 12
+    },
+    "female_live_steps": 50838,
+    "pregnant_steps": 560,
+    "pregnancies": 14,
+    "gestation_completed_mean": 0.9749999999999999,
+    "counters": {
+      "births": 14,
+      "failed_births": 0,
+      "matings": 14,
+      "attempts": 1792,
+      "refused_pregnant": 283,
+      "refused_energy": 1462,
+      "refused_cooldown": 32,
+      "refused_taken": 1,
+      "ready_without_partner": 14986
+    },
+    "sprint_speed_ms": 15.999999999999984,
+    "pregnant_sprint_speed_ms": 11.199999999999989
+  },
+  "c1b_paid/seed2/train": {
+    "episodes": 30,
+    "episode_length_mean": 400.0,
+    "live_agent_steps": {
+      "predator": 43040,
+      "prey": 57121
+    },
+    "population": {
+      "predator": {
+        "start": 4.0,
+        "q1": 3.0,
+        "median": 4.0,
+        "q3": 4.0,
+        "end": 1.3
+      },
+      "prey": {
+        "start": 8.0,
+        "q1": 3.0,
+        "median": 5.0,
+        "q3": 6.0,
+        "end": 1.9
+      }
+    },
+    "deaths": {
+      "predator": {
+        "starved": 93,
+        "predated": 0
+      },
+      "prey": {
+        "starved": 58,
+        "predated": 149
+      }
+    },
+    "newborn_deaths": {
+      "predator": 10,
+      "prey": 16
+    },
+    "newborn_never_fed": {
+      "predator": 8,
+      "prey": 14
+    },
+    "female_live_steps": 48893,
+    "pregnant_steps": 1645,
+    "pregnancies": 43,
+    "gestation_completed_mean": 0.9313953488372094,
+    "counters": {
+      "births": 36,
+      "failed_births": 0,
+      "matings": 43,
+      "attempts": 3045,
+      "refused_pregnant": 702,
+      "refused_energy": 2275,
+      "refused_cooldown": 24,
+      "refused_taken": 1,
+      "ready_without_partner": 20109
+    },
+    "sprint_speed_ms": 15.999999999999984,
+    "pregnant_sprint_speed_ms": 11.199999999999989
+  },
+  "c1b_paid/seed2/rand": {
+    "episodes": 30,
+    "episode_length_mean": 370.1,
+    "live_agent_steps": {
+      "predator": 34110,
+      "prey": 64148
+    },
+    "population": {
+      "predator": {
+        "start": 4.0,
+        "q1": 2.0,
+        "median": 4.0,
+        "q3": 4.0,
+        "end": 0.3333333333333333
+      },
+      "prey": {
+        "start": 8.0,
+        "q1": 3.0,
+        "median": 7.0,
+        "q3": 8.0,
+        "end": 0.13333333333333333
+      }
+    },
+    "deaths": {
+      "predator": {
+        "starved": 111,
+        "predated": 0
+      },
+      "prey": {
+        "starved": 222,
+        "predated": 27
+      }
+    },
+    "newborn_deaths": {
+      "predator": 1,
+      "prey": 13
+    },
+    "newborn_never_fed": {
+      "predator": 1,
+      "prey": 12
+    },
+    "female_live_steps": 50838,
+    "pregnant_steps": 560,
+    "pregnancies": 14,
+    "gestation_completed_mean": 0.9749999999999999,
+    "counters": {
+      "births": 14,
+      "failed_births": 0,
+      "matings": 14,
+      "attempts": 1792,
+      "refused_pregnant": 283,
+      "refused_energy": 1462,
+      "refused_cooldown": 32,
+      "refused_taken": 1,
+      "ready_without_partner": 14986
+    },
+    "sprint_speed_ms": 15.999999999999984,
+    "pregnant_sprint_speed_ms": 11.199999999999989
+  }
+}

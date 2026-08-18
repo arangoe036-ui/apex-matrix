@@ -1,0 +1,163 @@
+# Default Apex Matrix MAPPO configuration.
+#
+# This is the self-play smoke configuration that `make train` and
+# `python -m src.algorithms.mappo --config configs/default.yaml` run: both teams
+# learn, against each other. It is deliberately short.
+#
+# READ THIS BEFORE QUOTING ITS CURVE. Self-play reward here is non-stationary --
+# each team is part of the other's environment -- so a flat curve does not mean
+# nothing was learned and a rising curve does not mean anything was. The
+# defensible experiments freeze one side; see configs/exp1_*.yaml through
+# configs/exp3_*.yaml.
+
+env:
+  # 80 m rather than the 200 m first sketched for the arena, and measured, not
+  # guessed: under uniform random actions over 30 episodes on the held-out
+  # layouts (scripts/arena_sweep.py), captures and grazes per episode are
+  # 0.20/0.60 at 200 m, 0.43/1.40 at 120 m and 1.43/3.07 at 80 m. The argument
+  # is a ratio, not a zero: 80 m yields 3.3x the captures of 120 m and 7x those
+  # of 200 m, so both event types occur often enough to bootstrap from, while at
+  # either larger size a run of this length would be measuring exploration
+  # failure rather than the trainer. An earlier version of this comment claimed
+  # 120 m yields 0.00 captures and is therefore a sparse-reward problem no such
+  # run can solve; that came from an unstated handful of episodes, is withdrawn,
+  # and 120 m is not impossible. Arena size is an
+  # existing environment parameter; no physics changed.
+  num_predators: 4
+  num_prey: 8
+  num_obstacles: 6
+  # 14 nodes at food_respawn_steps 25, between Milestone 3a's 12/30 and 3b's
+  # 18/20. 3b overshot: 8 prey ate 26.8 nodes an episode at 55 energy apiece, i.e.
+  # 1,476 energy against the 720 the team needs past its starting stock -- 2.05x
+  # its own requirement, most of it wasted against the MAX_ENERGY cap. Food
+  # throughput scales with this count and inversely with the respawn delay, so
+  # 14/25 is 0.62x of 18/20 and lands the prey team near 1.3x of need.
+  #
+  # Not a full revert to 3a's 12/30, and the reason is measured. In 3b, 4.40 of 8
+  # prey were still alive at truncation while only 1.68 were eaten: the limit on
+  # predation was Predator capability, not Prey supply. Starving that surplus
+  # converts surviving prey into *starved* prey rather than into captures, which
+  # moves the starvation:predation ratio the wrong way -- the opposite of the hard
+  # target in the same section of the order. strike_damage is the lever that moves
+  # predation; see metabolism below.
+  num_food: 14
+  max_cycles: 200
+  arena_size: 80.0
+
+metabolism:
+  # Rates per SIMULATED SECOND, against a 20 second episode: max_cycles 200 at
+  # the 10 Hz decision rate. Read them that way or they look absurd. The retired
+  # 1.0/s predator drain cost 20 of 100 energy over a whole episode, so nothing
+  # could starve; these are set so that an agent which never eats dies at
+  # roughly 70-80% of an episode. See src/envs/core_env.py MetabolismConfig for
+  # the full arithmetic.
+  #
+  # Rest recovers 1.5 against a baseline of 8.0, i.e. 6.5/s net. That inequality
+  # is the design, not a tuning choice: resting buys time and stamina and never
+  # survival, so energy declines monotonically for an agent that never eats.
+  #
+  # It is enforced here rather than trusted. MetabolismConfig.__post_init__
+  # refuses rest_regen >= base_drain, so raising rest_regen in this file fails at
+  # load instead of quietly turning resting into survival, and
+  # test_no_shipped_config_makes_resting_survivable re-reads every config under
+  # configs/ to check the same thing against the file's own numbers.
+  base_drain: 8.0
+  rest_regen: 1.5
+  move_drain: 1.5
+  sprint_drain: 4.0
+  # Break-even, both raised in Milestone 3b. 9.5/s moving over 20 s is 190 against
+  # a starting 100, so 90 must be eaten: 90/70 = 1.29 kills for a predator against
+  # a per-capita supply of 2, and 90/55 = 1.64 grazes for a prey. At the old 60 a
+  # predator needed ~2.0 kills, i.e. exactly its per-capita share, which killed
+  # about half the roster by construction rather than by skill.
+  capture_energy: 70.0
+  graze_energy: 55.0
+  starvation_health_drain: 30.0
+  exhaustion_threshold: 0.2
+  exhausted_thrust_scale: 0.4
+  exhausted_turn_scale: 0.5
+  food_respawn_steps: 25
+  # Damage. A landed strike removes strike_damage health instead of killing
+  # outright, so two strikes kill a healthy prey and one wounds it. There is no
+  # "N predators required" gate: a lone wolf can kill, 10 decision steps per swing
+  # -- measured, and not the 11 this file claimed through Milestone 3b -- and two
+  # wolves kill in one step. That difference in rate, against a CAPTURE_REWARD
+  # split by damage dealt, is the entire incentive to pack.
+  #
+  # 65.0 rather than 3b's 50.0. At 50.0 two strikes kill only a prey that healed
+  # nothing in between, so a kill cost 2.77 landed strikes (pooled over 3 seeds;
+  # 2.96 as a mean of per-seed ratios), predator return fell to -1.59 and
+  # starvation outnumbered predation 3.21 : 1. At 65.0 a
+  # prey must heal 30 health between two strikes to survive them -- 100
+  # regenerating steps past a 20 step delay -- so a lone kill is 2 strikes in every
+  # reachable case. The cost is real and stated: the lone-wolf kill falls from ~21
+  # decision steps to 11, so the pack's rate advantage narrows from 21:1 to 11:1.
+  strike_damage: 65.0
+  # Healing, and it is not optional. Without it damage is a ratchet and every prey
+  # that is ever touched dies whatever it does, which is Milestone 3a's mutual
+  # starvation in a new costume. Withheld for health_regen_delay decision steps
+  # after any strike and while starving, so it can neither undo a sustained attack
+  # nor fight the starvation drain. MetabolismConfig.__post_init__ refuses rates
+  # under which a lone attacker could never kill.
+  health_regen: 3.0
+  health_regen_delay: 20
+  # A wounded animal must actually be slower, or damage carries no tactical
+  # consequence and a pack has nothing to discover. Speed cap and thrust authority
+  # scale linearly from this floor at zero health to full at full health, on top of
+  # the stamina ramp.
+  wounded_speed_floor: 0.4
+  # The price of a swing, and 0.0 is a control rather than a tuned value. Through
+  # Milestone 3c the only cost of a strike was its 10 step cooldown: no energy, no
+  # stamina, and the evasion reward is paid to the prey rather than charged to the
+  # striker -- so at a 9.5% hit rate the return to gating a free trigger was near
+  # zero by construction. Milestone 3d charges for the ATTEMPT, never for the hit,
+  # to separate "predators cannot aim" from "a swing is free"; paying only for hits
+  # would reward the behaviour under test.
+  #
+  # Calibration is measured, not assumed: the expected energy return of one attempt
+  # is capture_energy * kills / attempts = 70.0 * 6.083 / 156.917 = 2.71 energy over
+  # 12 held-out layouts x 3 seeds of the control arm. Price a swing at or above that
+  # and predators simply stop swinging, which measures nothing. A predator holding
+  # less than the price cannot swing at all, and the refused pull spends no cooldown.
+  #
+  # 2.71 is an overstatement in turn: the capture payout is capped at MAX_ENERGY and
+  # 38 of 88 credited capture-steps land on the cap, so only ~80% of nominal capture
+  # energy is banked and the realized return is 2.16-2.17 per attempt. Measured by
+  # scripts/m3d_swing_value.py, which reports both.
+  #
+  # It stays at 0.0 here until the sweep is ruled on, so the shipped arena remains
+  # the one every Milestone 3c number was measured in -- and at 0.0 the affordability
+  # test is energy >= 0.0, which every living row satisfies, so it is exactly a no-op.
+  strike_energy_cost: 0.0
+
+ppo:
+  learning_rate: 3.0e-4
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  value_clip_range: 0.2
+  value_coef: 0.5
+  entropy_coef: 0.01
+  max_grad_norm: 0.5
+  epochs: 10
+  minibatches: 8
+  # epochs and minibatches were fixed BEFORE the graded runs, on a KL diagnostic
+  # rather than on any experiment outcome: 10 epochs over 8 shuffled minibatches
+  # is the standard PPO continuous-control setting and buys 80 gradient steps per
+  # iteration instead of 16 for negligible GPU time. It was accepted because
+  # approx_kl stayed inside 0.007-0.016 and clip_fraction inside 0.09-0.22 over a
+  # 25 iteration calibration run -- healthy PPO -- not because a return went up.
+  # All three experiments and the control use these identical values.
+  hidden_dim: 256
+  log_std_init: -0.5
+
+training:
+  experiment: default_selfplay
+  seed: 0
+  iterations: 20
+  episodes_per_iteration: 5
+  train_predators: true
+  train_prey: true
+  baseline_episodes: 30
+  eval_episodes: 30
+  runs_root: runs

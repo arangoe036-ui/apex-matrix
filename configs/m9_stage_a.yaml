@@ -1,0 +1,134 @@
+# Milestone 9, Stage A -- the reproduction MACHINERY, with nothing paid for it.
+#
+# Read this file as the CONTROL for configs/m9_stage_b.yaml, which differs from it in
+# exactly one field: `offspring_credit`. Everything else here is identical between the
+# two arms, which is what makes the comparison one variable.
+#
+# Four things about this arm are not obvious and each is load-bearing. The fourth
+# retracts a claim an earlier version of this file made.
+#
+# 1. `offspring_credit: false` means a birth is COUNTED and never PAID. Reproduction is
+#    altruistic under per-agent return -- the parents pay energy, the mother pays speed
+#    for gestation_steps, and the benefit accrues to a third agent -- so on this arm the
+#    mechanic is pure cost to everyone it touches. That is the point: if births are the
+#    same here as on Stage B, OFFSPRING_REWARD did nothing.
+#
+# 2. `identity.visible: false`, and it is FORCED rather than chosen. IDENTITY_DIM is 8,
+#    WorldState refuses a team larger than it while the channel is on, and the Prey team
+#    already starts at 8 -- so one dormant Prey row makes the roster 9 and the one-hot
+#    cannot describe it. The alternatives were widening IDENTITY_DIM (permanently-zero
+#    columns in the default arena) or capping Prey at 8 (no Prey reproduction, which
+#    voids half the design). This follows the convention the 32+64 throughput arenas
+#    already set. The cost is that these arms differ from the shipped default in two
+#    ways rather than one, and any comparison against a pre-Milestone-9 arm has to say so.
+#
+# 3. Mating is a PREDICATE on proximity, not an action -- Milestone 9 adds no action
+#    channel. So an agent's only lever over reproduction is where it goes, and this arm
+#    WILL produce births by accident. The Stage A/Stage B contrast is a comparison of
+#    birth RATES per live agent-step, never of zero against nonzero.
+#
+# 4. A RETRACTION. The trained/random birth-rate gap on these
+#    arms is real -- the UNPAID arm is above its own control on 3/3 seeds -- and what
+#    produces it is UNRESOLVED. An earlier version of this project's report and ledger
+#    said it was the feeding rate reaching `mating_energy`; that is withdrawn. Three
+#    measurements rule the marginal energy gate out, and the obvious replacement (a joint
+#    coupling in the square of the feeding rate) is in tension with one of them. See the
+#    closing block of `python -m scripts.m9_stage_report`, which prints the breakdown and
+#    the label rather than a mechanism. Nothing in these two files depends on the answer:
+#    `offspring_credit` is the only field that differs between the arms either way.
+#
+# Everything outside the two blocks below is byte-identical to configs/default.yaml, on
+# purpose: no reward coefficient, no metabolic rate and no arena dimension moves in this
+# milestone.
+
+env:
+  num_predators: 4
+  num_prey: 8
+  num_obstacles: 6
+  num_food: 14
+  max_cycles: 200
+  arena_size: 80.0
+
+metabolism:
+  base_drain: 8.0
+  rest_regen: 1.5
+  move_drain: 1.5
+  sprint_drain: 4.0
+  capture_energy: 70.0
+  graze_energy: 55.0
+  starvation_health_drain: 30.0
+  exhaustion_threshold: 0.2
+  exhausted_thrust_scale: 0.4
+  exhausted_turn_scale: 0.5
+  food_respawn_steps: 25
+  strike_damage: 65.0
+  health_regen: 3.0
+  health_regen_delay: 20
+  wounded_speed_floor: 0.4
+  strike_energy_cost: 0.0
+
+identity:
+  # See note 2 in the header. Not an oversight, and not a treatment either.
+  visible: false
+
+reproduction:
+  enabled: true
+  # The live population doubled, so every living agent has exactly one dormant slot. This
+  # comment used to say the cap was "REACHABLE rather than notional" and that was
+  # aspirational: measured, `failed_births` is identically 0.00 in all twelve cells of the
+  # staging table, so no gestation ever completed against a full roster and a population
+  # pressing its own cap was never observed. The doubling still bounds the cost -- memory
+  # and compute scale with the maximum roster, not the live one, so this is 24 rows
+  # against the reference arm's 12 -- and it leaves headroom that turned out to be
+  # unnecessary rather than headroom that was used. The population falls to 23-40% of its
+  # start on every arm and every seed, which is the finding, and it is NOT retuned toward
+  # growth: the collapse is the result this milestone reports.
+  extra_predator_slots: 4
+  extra_prey_slots: 8
+  female_ratio: 0.5
+  # CONSUME_RANGE: a mate is reached at the range food is reached.
+  mating_range: 4.0
+  # 60 against a starting 100 and a 9.5/s drain means "has eaten recently"; one graze is
+  # 55 and one capture 70. The cost, 25 apiece, is the other half of newborn_energy, so
+  # a birth MOVES energy and never mints it -- ReproductionConfig.__post_init__ refuses
+  # any setting that would break that equality.
+  mating_energy: 60.0
+  mating_energy_cost: 25.0
+  mating_cooldown: 30
+  # 40 decision steps is 4 s of a 20 s episode: long enough that the speed penalty is
+  # paid over a real fraction of a female's life, short enough that a birth is reachable
+  # inside one 200 step episode rather than only in the longer ones Stage C runs.
+  gestation_steps: 40
+  # The Lead Developer's fitness tradeoff. It scales THRUST as well as the ceiling,
+  # because Milestone 5 established that the ceiling is not this arena's speed control --
+  # measured sprinting, 16.00 -> 11.20 m/s, against the 13.44 a ceiling-only scale gives.
+  pregnant_speed_scale: 0.7
+  newborn_energy: 50.0
+  newborn_health: 100.0
+  # THE STAGE. This is the only field that differs from configs/m9_stage_b.yaml.
+  offspring_credit: false
+
+ppo:
+  learning_rate: 3.0e-4
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  value_clip_range: 0.2
+  value_coef: 0.5
+  entropy_coef: 0.01
+  max_grad_norm: 0.5
+  epochs: 10
+  minibatches: 8
+  hidden_dim: 256
+  log_std_init: -0.5
+
+training:
+  experiment: m9_stage_a
+  seed: 0
+  iterations: 80
+  episodes_per_iteration: 5
+  train_predators: true
+  train_prey: true
+  baseline_episodes: 30
+  eval_episodes: 30
+  runs_root: runs

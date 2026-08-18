@@ -1,0 +1,134 @@
+# Apex Matrix
+
+A multi-agent reinforcement learning testbed for predator–prey coevolution, built to answer one
+question honestly: **does cooperative hunting emerge if you give a learner a reason to cooperate?**
+
+Ten separate mechanisms were built to produce pack hunting. All ten were falsified against their own
+controls. That negative result, and the measurement discipline that makes it trustworthy, is the
+point of the project — see **[RESULTS.md](RESULTS.md)**.
+
+---
+
+## What it is
+
+Four Predators and eight Prey live in a walled 2D arena. Each animal senses through 16 simulated
+sight-lines, decides ten times a second, burns energy, and starves if it cannot eat. Predators eat by
+striking; Prey eat by grazing food nodes that respawn on a timer. Both sides learn simultaneously
+using MAPPO — each animal acts from its team's policy, graded by a centralized critic that can see the
+whole arena.
+
+Physics run at 30 Hz, decisions at 10 Hz, and the shipped episode is 200 decisions = 20 simulated
+seconds. Animals can mate, gestate and give birth, so the population is a **state variable** rather
+than a fixed roster.
+
+| | |
+|---|---|
+| Environment | PettingZoo `ParallelEnv`, structure-of-arrays physics |
+| Observation | 155 floats per agent · 16 raycasts, self state, neighbour density, identity |
+| Action | 4 continuous channels — thrust, turn, sprint, strike |
+| Algorithm | MAPPO — per-team actor, centralized critic over a 224-wide global state |
+| Scale | 96 agents at ~770 decision-steps/sec, throughput *rising* with population |
+
+## Headline results
+
+- **Learning is real and proven against an inert control.** Predators trained against frozen Prey go
+  7.441 → 13.921 mean return, 3 of 3 seeds; a learning-rate-zero control goes 7.441 → 7.005, 0 of 3.
+  The control is provably inert — policy entropy bit-identical across all 240 recorded rows.
+- **Ten coordination mechanisms, all falsified.** Proximity rewards, damage sharing, visible wounds,
+  priced strikes, more time, speed asymmetry, hiding, readable teammate motion, undivided carcass
+  credit, individual identity. No arm clears its own chance floor by a margin the seeds agree on.
+- **More time made coordination measurably *worse*** — the only unanimous, spread-clearing movement
+  on the coordination metric anywhere in the project, and it points the wrong way.
+- **Identity produced division of labour without cooperation.** Slots differentiated in who pulls the
+  trigger; no pack emerged.
+- **The ecosystem does not sustain itself.** Population falls to 23–40% of its starting size on every
+  seed of both reproduction arms. A second generation is reached; a third never is.
+- **`1 SIMULATED YEAR: NO`** — 0 of 360 trained episodes reached the 4,884 decision steps a wolf-year
+  needs. Predators go extinct before Prey in 338 of 360.
+
+Full evidence, controls, sample sizes and caveats in **[RESULTS.md](RESULTS.md)**.
+
+## Install
+
+```bash
+git clone <this repo>
+cd apex-matrix
+pip install -r requirements.txt
+pip install -e .
+```
+
+This installs a **CPU build of PyTorch**, which is portable and runs everything — training is just
+slow. For the GPU environment the published figures were measured in, use `requirements-cuda.txt`
+instead and read the comment at the top of it first: a bare `torch` pin silently installs a CPU wheel
+and leaves a modern card completely idle.
+
+Requires Python 3.10+.
+
+## Quickstart
+
+```bash
+# run the test suite (~100 s)
+python -m pytest tests/ -q
+python -m pytest tests/ -q -m "not perf"     # faster, skips throughput guards
+
+# train from the shipped config
+python -m src.algorithms.mappo --config configs/default.yaml
+
+# watch a trained run live, with overlays and keyboard control
+python -m scripts.watch runs/<run>/seed0 --stochastic
+
+# dump PNG frames from a run without opening a window
+python -m scripts.viewer_frames demo 900000 30
+```
+
+The live viewer supports pause (`space`), single-step (`.`), speed (`[` `]`), agent selection
+(`tab`), and five overlay toggles on the number keys — strike arcs, sensor rays, targeting lines,
+status bars and trails.
+
+## What the viewer shows
+
+Predators are oriented darts, Prey are pentagons, so heading and team read without relying on colour.
+Each body carries a health ring with wounds as a bright deficit arc, stacked stamina / energy /
+cooldown bars with the exhaustion threshold ticked, and — on a pregnant female — a gestation ring
+that fills as the clock runs. Obstacles are drawn at both radii they enforce: the radius a sight-line
+stops at, and the larger radius a body collides at. The HUD reports per-team population, deaths,
+unborn roster slots, and elapsed **biological time**.
+
+## Repository layout
+
+```
+src/envs/          environment, physics, observations, rewards, rendering
+src/agents/        actor-critic networks
+src/algorithms/    MAPPO trainer, rollout buffer, reporting
+src/visualization/ run loading, viewer state, trail buffers
+scripts/           experiment drivers, diagnostics, viewers
+configs/           training configs; default.yaml is the shipped arena
+tests/             467 tests, 2248 assertions
+tests/fixtures/    committed checkpoints so the suite is self-sufficient
+results/           measurement artifacts (JSON tallies)
+```
+
+## Reproducing the results
+
+`runs/` is not committed — the trained checkpoints are ~175 MB. Reproduction means retraining, and
+**[REPRODUCE.md](REPRODUCE.md)** gives the exact commands, configs and expected outputs for each
+experiment, plus what will and will not reproduce bit-for-bit.
+
+The test suite is self-sufficient: a fresh clone with no `runs/` directory passes **459 tests with 8
+skipped and 0 failures**. The eight skips are tests that assert across a whole arm × seed grid that is
+too large to commit; they name the missing directories in their skip reason.
+
+## Notes on reading the numbers
+
+Three conventions are used throughout, and they are why the negative results are worth anything:
+
+- **Event counts beside every ratio.** A rate with no denominator is not reported.
+- **Per-seed values, always.** Three seeds do not support significance testing; direction agreement
+  plus measured spread is the honest claim, and it is the one made.
+- **Every mechanism was verified to have reached the learner before its result was read.** Nine of
+  ten passed that check. The tenth failed it, and its conclusion is retracted in full rather than
+  quietly dropped — see RESULTS.md §2.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

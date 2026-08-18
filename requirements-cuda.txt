@@ -1,0 +1,28 @@
+# The exact GPU environment every published figure was measured in.
+#
+# Hardware: NVIDIA RTX 5080 (16 GB, compute capability sm_120), Windows 11,
+# Python 3.12.
+#
+# The `+cu130` local version tag AND the index that serves it are both required.
+# A bare `torch>=2.2.0` resolves to the default CPU wheel, which installs and
+# imports cleanly, reports no error, and leaves an sm_120 card completely idle --
+# so the failure mode is a silent 100x slowdown rather than a crash. Do not
+# substitute cu128 or cu129: they cap at torch 2.11.0 and 2.9.0 respectively and
+# cannot serve 2.13.0.
+#
+# Older cards do not need this file. Install requirements.txt, then replace torch
+# with whatever build matches your CUDA version from https://pytorch.org.
+
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.13.0+cu130
+
+numpy>=1.26.0
+pettingzoo>=1.24.3
+gymnasium>=0.29.1
+pygame>=2.5.2
+pyyaml>=6.0.1
+
+# Development
+pytest>=8.0.0
+ruff>=0.2.0
+black>=24.1.0

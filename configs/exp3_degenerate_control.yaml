@@ -1,0 +1,53 @@
+# Experiment 3 (required control): the degenerate run.
+#
+# Experiment 1 with the learning signal destroyed and nothing else changed --
+# same seed, same iteration count, same episode count, same rollout collection,
+# same losses computed. The only difference is `learning_rate: 0.0`, which makes
+# every Adam step a no-op, so the Predator policy stays exactly the untrained
+# policy experiment 1 started from.
+#
+# This run MUST NOT improve. If it does, then whatever experiment 1 measured is
+# coming from something other than learning -- seed luck, environment drift, a
+# metric that trends on its own -- and the milestone is not met however good
+# experiment 1 looks. tests/test_mappo.py::test_a_zero_learning_rate_update_
+# leaves_every_parameter_untouched checks the lever actually does nothing.
+
+env:
+  num_predators: 4
+  num_prey: 8
+  num_obstacles: 6
+  num_food: 12
+  max_cycles: 200
+  arena_size: 80.0
+
+ppo:
+  learning_rate: 0.0
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  value_clip_range: 0.2
+  value_coef: 0.5
+  entropy_coef: 0.01
+  max_grad_norm: 0.5
+  epochs: 10
+  minibatches: 8
+  # epochs and minibatches were fixed BEFORE the graded runs, on a KL diagnostic
+  # rather than on any experiment outcome: 10 epochs over 8 shuffled minibatches
+  # is the standard PPO continuous-control setting and buys 80 gradient steps per
+  # iteration instead of 16 for negligible GPU time. It was accepted because
+  # approx_kl stayed inside 0.007-0.016 and clip_fraction inside 0.09-0.22 over a
+  # 25 iteration calibration run -- healthy PPO -- not because a return went up.
+  # All three experiments and the control use these identical values.
+  hidden_dim: 256
+  log_std_init: -0.5
+
+training:
+  experiment: exp3_degenerate_control
+  seed: 0
+  iterations: 80
+  episodes_per_iteration: 5
+  train_predators: true
+  train_prey: false
+  baseline_episodes: 30
+  eval_episodes: 30
+  runs_root: runs

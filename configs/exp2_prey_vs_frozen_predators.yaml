@@ -1,0 +1,46 @@
+# Experiment 2: Prey learn against frozen Predators.
+#
+# The mirror of experiment 1: the Predator policy is initialised and never
+# updated, so a rising Prey return can only mean the Prey got better at surviving
+# and grazing. One side learning could be luck or a reward-shaping artifact; both
+# sides learning independently under the same machinery is the real evidence.
+
+env:
+  num_predators: 4
+  num_prey: 8
+  num_obstacles: 6
+  num_food: 12
+  max_cycles: 200
+  arena_size: 80.0
+
+ppo:
+  learning_rate: 3.0e-4
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  value_clip_range: 0.2
+  value_coef: 0.5
+  entropy_coef: 0.01
+  max_grad_norm: 0.5
+  epochs: 10
+  minibatches: 8
+  # epochs and minibatches were fixed BEFORE the graded runs, on a KL diagnostic
+  # rather than on any experiment outcome: 10 epochs over 8 shuffled minibatches
+  # is the standard PPO continuous-control setting and buys 80 gradient steps per
+  # iteration instead of 16 for negligible GPU time. It was accepted because
+  # approx_kl stayed inside 0.007-0.016 and clip_fraction inside 0.09-0.22 over a
+  # 25 iteration calibration run -- healthy PPO -- not because a return went up.
+  # All three experiments and the control use these identical values.
+  hidden_dim: 256
+  log_std_init: -0.5
+
+training:
+  experiment: exp2_prey_vs_frozen_predators
+  seed: 0
+  iterations: 80
+  episodes_per_iteration: 5
+  train_predators: false
+  train_prey: true
+  baseline_episodes: 30
+  eval_episodes: 30
+  runs_root: runs

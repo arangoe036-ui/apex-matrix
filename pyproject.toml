@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apex-matrix"
+version = "0.1.0"
+description = "Multi-agent reinforcement learning testbed for predator-prey coevolution"
+authors = [{name = "Esteban Arango Moreno", email = "arangomoreno.e@northeastern.edu"}]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2.0",
+    "numpy>=1.26.0",
+    "pettingzoo>=1.24.3",
+    "gymnasium>=0.29.1",
+    "pygame>=2.5.2",
+    "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.2.0", "black>=24.1.0"]
+
+[tool.black]
+line-length = 88
+target-version = ['py310']
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+# Ruff's default set (E4, E7, E9, F) plus E501, so the line-length declared just
+# above is actually enforced. Without E501 neither ruff's defaults nor black
+# catches an over-long line -- black leaves a long string or comment alone -- and
+# a 114-character docstring line sat in mappo.py through two clean lint runs.
+select = ["E4", "E7", "E9", "F", "E501"]
+
+[tool.pytest.ini_options]
+markers = [
+    "perf: throughput regression guards. In the default suite; deselect for a fast run with -m 'not perf'.",
+    # These seven tests assert ACROSS a whole arm x seed grid -- the three staging
+    # seeds of both reproduction arms, or all three seeds of one strike-price level --
+    # so no single committed fixture can satisfy them. Those seven run directories are
+    # 12.4 MB and are deliberately not in version control; the committed eleven in
+    # tests/fixtures/arms/ cover everything else. There is deliberately no addopts
+    # deselecting them: on a machine that has trained the grid they should run, and on
+    # a clone they skip with a reason naming the missing directories. See
+    # tests/fixtures/__init__.py.
+    "arms: needs the uncommitted arm x seed grid under runs/. Runs where the grid is present, skips where it is not.",
+]
