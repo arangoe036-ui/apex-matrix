@@ -7,6 +7,15 @@ Ten separate mechanisms were built to produce pack hunting. All ten were falsifi
 controls. That negative result, and the measurement discipline that makes it trustworthy, is the
 point of the project — see **[RESULTS.md](RESULTS.md)**.
 
+![Predators pursuing prey in the Apex Matrix arena](assets/apex-matrix-demo.gif)
+
+*15 seconds of a trained run. Red darts are Predators, blue pentagons Prey — the shape carries heading,
+so pursuit and flight read as direction rather than position. Green rings are health, with wounds
+showing as a bright deficit arc; a second outer ring on a Prey is pregnancy, filling as gestation runs.
+Green diamonds are food. Obstacles are drawn at both radii they enforce — the inner one a sight-line
+stops at, the outer one a body collides with. The HUD tracks live population, deaths, unborn roster
+slots, and elapsed biological time.*
+
 ---
 
 ## What it is
