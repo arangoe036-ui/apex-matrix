@@ -1,11 +1,19 @@
 # Apex Matrix
 
-A multi-agent reinforcement learning testbed for predator–prey coevolution, built to answer one
-question honestly: **does cooperative hunting emerge if you give a learner a reason to cooperate?**
+**A 96-agent predator–prey testbed where both species learn simultaneously — MAPPO with a
+centralized critic, sustaining ~770 decision-steps/sec with throughput that *rises* as the
+population grows.** 48K LOC, 467 tests.
 
-Ten separate mechanisms were built to produce pack hunting. All ten were falsified against their own
-controls. That negative result, and the measurement discipline that makes it trustworthy, is the
-point of the project — see **[RESULTS.md](RESULTS.md)**.
+**Learning is real, and proven against a control verified inert.** Predators trained against frozen
+prey go **7.441 → 13.921 mean return on 3 of 3 seeds**; a learning-rate-zero control goes
+7.441 → 7.005 on **0 of 3**. That control is provably inert — policy entropy is bit-identical
+across all 240 recorded rows, so it cannot have quietly learned anything.
+
+With learning established, the testbed answers the question it was built for: **does cooperative
+hunting emerge if you give a learner a reason to cooperate?** Ten separate mechanisms were built to
+produce pack hunting, and each was measured against **its own** chance floor rather than against
+zero. All ten failed — see **[RESULTS.md](RESULTS.md)**. Those ten controls are what make the
+answer worth anything.
 
 ![Predators pursuing prey in the Apex Matrix arena](assets/apex-matrix-demo.gif)
 
